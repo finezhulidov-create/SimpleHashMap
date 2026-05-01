@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Objects;
 
 public class SimpleHashMap<K,V> {
@@ -143,6 +144,28 @@ public class SimpleHashMap<K,V> {
         return null;
     }
 
+    public boolean containsKey(Object key){
+        return get(key) != null;
+    }
+
+    public void clear(){
+        Node<K,V>[] tab;
+        if ((tab = table) != null && size > 0){
+            size = 0;
+            for (int i = 0; i < tab.length; i++) {
+                tab[i] = null;
+            }
+        }
+    }
+
+    public boolean isEmpty(){
+        return size == 0;
+    }
+
+    public int size(){
+        return size;
+    }
+
     private void resize() {
         Node<K,V>[] oldTable = table;
         int oldCapacity = oldTable.length;
@@ -195,5 +218,10 @@ public class SimpleHashMap<K,V> {
         }
     }
 
-
+    @Override
+    public String toString() {
+        return "SimpleHashMap{" +
+                "table=" + Arrays.toString(table) +
+                '}';
+    }
 }
